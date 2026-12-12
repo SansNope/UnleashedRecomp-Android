@@ -115,6 +115,18 @@
             -->
         </activity>
 
+        <!-- Touch panel for the second screen of dual-screen handhelds. Started by
+             SecondScreenPanel on the other display when a Presentation is not allowed. -->
+        <activity
+            android:name=".SecondScreenActivity"
+            android:label="@string/app_name"
+            android:taskAffinity="${applicationId}.panel"
+            android:excludeFromRecents="true"
+            android:resizeableActivity="true"
+            android:configChanges="layoutDirection|locale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation|density"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
         <!-- Opened from the unified launcher; no separate home-screen icon. -->
         <activity
             android:name=".ModManagerActivity"

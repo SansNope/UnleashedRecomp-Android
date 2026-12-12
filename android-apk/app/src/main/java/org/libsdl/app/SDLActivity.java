@@ -539,6 +539,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     protected void onStop() {
         Log.v(TAG, "onStop()");
         super.onStop();
+        SecondScreenPanel.stop();
         if (mHasMultiWindow) {
             pauseNativeThread();
         }
@@ -550,6 +551,9 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         super.onStart();
         if (mHasMultiWindow) {
             resumeNativeThread();
+        }
+        if (!SDLActivity.mBrokenLibraries) {
+            SecondScreenPanel.start(this);
         }
     }
 
@@ -590,6 +594,13 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
 
         if (SDLActivity.mBrokenLibraries) {
            return;
+        }
+
+        // Touching the second-screen panel moves input focus to its window. The game
+        // keeps running and keeps receiving the forwarded gamepad input, so it must not
+        // be told that it lost focus.
+        if (!hasFocus && SecondScreenPanel.isShowing()) {
+            return;
         }
 
         mHasFocus = hasFocus;
